@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - name: Typecheck
         run: npm run typecheck
+      - name: Contract artifacts match source (solc 0.8.28)
+        run: node scripts/compile-contracts.mjs --check
       - name: Unit tests (app, chain adapters, indexer)
         run: npm test
       - name: Indexer migrations (embedded Postgres)

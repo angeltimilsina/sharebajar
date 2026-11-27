@@ -13,7 +13,9 @@
     "e2e": "playwright test --trace off",
     "indexer": "node services/indexer/src/index.ts",
     "indexer:once": "node services/indexer/src/index.ts --once",
-    "indexer:migrate": "node services/indexer/src/index.ts --migrate"
+    "indexer:migrate": "node services/indexer/src/index.ts --migrate",
+    "contracts": "node scripts/compile-contracts.mjs",
+    "contracts:check": "node scripts/compile-contracts.mjs --check"
   },
   "engines": {
     "node": ">=20"
@@ -55,7 +57,9 @@
     "@types/react-dom": "^19.3.0",
     "@web3icons/core": "^4.0.58",
     "cryptocurrency-icons": "^0.18.1",
+    "ganache": "^7.9.2",
     "postcss": "^8.5.32",
+    "solc": "^0.8.28",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"

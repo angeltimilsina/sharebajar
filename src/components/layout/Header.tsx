@@ -9,20 +9,22 @@ import { sidebar, useSidebar } from "@/lib/ui/sidebar";
 import { AccountButton } from "./AccountButton";
 
 /**
- * Main tabs: Discover, Markets, Launchpad, Trade, Agents, Wallet. Your
- * account and the other pages live in the Account button.
+ * Main tabs: Home, Discover, Create, Pools, Wallet. Your account and the
+ * other pages (Launchpad, Trade, Agents…) live in the Account button.
  */
 export const NAV: { href: string; label: string; match: RegExp }[] = [
+  { href: "/", label: "Home", match: /^\/($|markets|coin\/|compare)/ },
   { href: "/discover", label: "Discover", match: /^\/(discover|tokens|token\/)/ },
-  { href: "/", label: "Markets", match: /^\/($|markets|coin\/|compare)/ },
-  { href: "/launchpad", label: "Launchpad", match: /^\/launchpad/ },
-  { href: "/trade", label: "Trade", match: /^\/trade/ },
-  { href: "/agents", label: "Agents", match: /^\/agents/ },
+  { href: "/create", label: "Create", match: /^\/(create|launchpad|p\/|proposals)/ },
+  { href: "/pools", label: "Pools", match: /^\/pools/ },
   { href: "/wallet", label: "Wallet", match: /^\/(wallet|portfolio)/ },
 ];
 
 /** Secondary destinations, listed in the Account menu. */
 export const MORE: { href: string; label: string; ai?: boolean; hint: string }[] = [
+  { href: "/launchpad", label: "Launchpad", hint: "Launch a token on Solana, Ethereum, Base or BNB" },
+  { href: "/trade", label: "Trade", hint: "Swap with your wallet" },
+  { href: "/agents", label: "Agents", hint: "Shop with AI agents and crypto" },
   { href: "/tokens", label: "Tokens", hint: "Trending launches on Solana, Base and EVM" },
   { href: "/intelligence", label: "Bajar Intelligence", ai: true, hint: "Ask about any market" },
   { href: "/learn", label: "Learn", hint: "Lessons + student sandbox (test coins)" },

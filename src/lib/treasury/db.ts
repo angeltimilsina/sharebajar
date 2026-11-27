@@ -327,6 +327,125 @@ create table if not exists auth_sessions (
   revoked_at timestamptz
 );
 create index if not exists auth_sessions_address on auth_sessions (address);
+create table if not exists creator_projects (
+  id text primary key,
+  slug text not null unique,
+  owner_profile_id text not null,
+  owner_address text not null,
+  name text not null,
+  tagline text not null default '',
+  description text not null default '',
+  category text not null default 'other',
+  links text not null default '{}',
+  roadmap text not null default '[]',
+  tokenomics text not null default '{}',
+  status text not null default 'draft',
+  verification text not null default '{"level":"none"}',
+  compliance text not null default '{"status":"not_started"}',
+  launch text,
+  sponsored boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists creator_projects_owner on creator_projects (owner_profile_id);
+create table if not exists creator_members (
+  project_id text not null,
+  address text not null,
+  role text not null check (role in ('owner','admin','moderator','member')),
+  joined_at timestamptz not null default now(),
+  primary key (project_id, address)
+);
+create table if not exists creator_announcements (
+  id text primary key,
+  project_id text not null,
+  author text not null,
+  title text not null,
+  body text not null,
+  created_at timestamptz not null default now()
+);
+create table if not exists community_pools (
+  id text primary key,
+  project_id text not null,
+  kind text not null check (kind in ('development','liquidity','rewards','treasury','custom')),
+  name text not null,
+  objective text not null,
+  network text not null,
+  goal_units text not null,
+  token_address text not null,
+  beneficiary text not null,
+  signers text not null,
+  threshold int not null,
+  deadline timestamptz not null,
+  milestones text not null,
+  withdrawal_conditions text not null,
+  risks text not null,
+  rights text not null,
+  contract_address text,
+  deploy_tx text,
+  deploy_block bigint,
+  synced_block bigint,
+  status text not null default 'draft',
+  created_by text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists community_pools_project on community_pools (project_id);
+create table if not exists pool_events (
+  pool_id text not null,
+  tx_hash text not null,
+  log_index int not null,
+  block bigint not null,
+  kind text not null,
+  address text,
+  amount_units text,
+  milestone int,
+  at timestamptz,
+  primary key (tx_hash, log_index)
+);
+create index if not exists pool_events_pool on pool_events (pool_id, block);
+create table if not exists governance_proposals (
+  id text primary key,
+  project_id text not null,
+  pool_id text,
+  kind text not null check (kind in ('general','treasury_expenditure','milestone_approval','parameter')),
+  title text not null,
+  body text not null,
+  options text not null,
+  voting text not null check (voting in ('one_member_one_vote','contribution_weighted')),
+  milestone int,
+  starts_at timestamptz not null default now(),
+  ends_at timestamptz not null,
+  created_by text not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists governance_proposals_project on governance_proposals (project_id, created_at desc);
+create table if not exists governance_votes (
+  proposal_id text not null,
+  voter text not null,
+  choice text not null,
+  weight text not null,
+  message text not null,
+  signature text not null,
+  created_at timestamptz not null default now(),
+  primary key (proposal_id, voter)
+);
+create table if not exists governance_comments (
+  id text primary key,
+  proposal_id text not null,
+  author text not null,
+  body text not null,
+  created_at timestamptz not null default now()
+);
+create table if not exists creator_audit (
+  seq bigserial primary key,
+  at timestamptz not null default now(),
+  actor text not null,
+  action text not null,
+  entity text not null,
+  entity_id text not null,
+  payload text not null,
+  prev_hash text not null,
+  hash text not null
+);
 `;
 
 const g = globalThis as unknown as { __sbDb?: Promise<Db> };

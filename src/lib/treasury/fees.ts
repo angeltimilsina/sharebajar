@@ -1,7 +1,7 @@
 import { sameToken } from "./tokens";
 
 /**
- * Fee policy. Defaults to 30 bps (PLATFORM_FEE_BPS) but each provider has its
+ * Fee policy. Defaults to 50 bps = 0.50% (PLATFORM_FEE_BPS) but each provider has its
  * own rules — never assume one rate fits all:
  *  - Jupiter /build platform fee: any bps, taken from the OUTPUT token into our
  *    token account for that mint (verified live: 30 bps ⇒ 0.30% of output).
@@ -9,7 +9,7 @@ import { sameToken } from "./tokens";
  *    picks the fee mint (SOL > stables > LSTs > bluechips > others).
  *  - 0x integrator fee: 0–1000 bps, paid in buyToken or sellToken.
  */
-export const DEFAULT_FEE_BPS = Number(process.env.PLATFORM_FEE_BPS ?? 30);
+export const DEFAULT_FEE_BPS = Number(process.env.PLATFORM_FEE_BPS ?? 50);
 export const MAX_FEE_BPS = Number(process.env.TREASURY_MAX_FEE_BPS ?? 100);
 
 /**

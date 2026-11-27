@@ -8,6 +8,7 @@ BAJAR ([sharebajar.com](https://www.sharebajar.com)) is an open-source (Apache-2
 
 - **Public market-data API:** [`/developers`](https://www.sharebajar.com/developers) · OpenAPI at `/api/v1/openapi.json`
 - **Architecture, module map and open dependencies:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Creator Program (projects, community pools, governance) — testnet MVP:** [docs/CREATOR_PROGRAM.md](docs/CREATOR_PROGRAM.md)
 - **Chain adapters** (`packages/chain-adapters`) and **indexer** (`services/indexer`) run standalone.
 
 ## Features
@@ -29,6 +30,7 @@ BAJAR ([sharebajar.com](https://www.sharebajar.com)) is an open-source (Apache-2
 | --- | --- | --- |
 | Discover (Solana, Base, Arbitrum, Ethereum, BNB Chain …) | Yes | Search, trending/new/top pools, token profiles, candles, trades, risk, SSE stream |
 | Trade | Yes | Phantom, MetaMask, WalletConnect, Bajar Wallet; Jupiter, 0x, LI.FI; simulation + wallet approval |
+| Creator Program | Testnet | Projects, tokenomics, milestone-escrow community pools on Base Sepolia, signed governance votes, review queue |
 | Launchpad | Yes | Solana SPL + EVM ERC-20 template from the creator's wallet; launch fee; pools. No public fundraising |
 | Agents / BAJAR Pay | Sandbox | Agents compare real store data; checkout is a labeled sandbox until a payment provider is connected |
 | Indexer + history API | Needs a host | Runs locally / Docker; needs an always-on host + `DATABASE_URL` in production |

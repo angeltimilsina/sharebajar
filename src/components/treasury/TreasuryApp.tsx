@@ -7,6 +7,7 @@ import { useMe } from "./client";
 import { BajarAdminSignIn } from "./BajarAdminSignIn";
 import { LaunchFees } from "./LaunchFees";
 import { Commerce } from "./Commerce";
+import { CreatorReview } from "./CreatorReview";
 import { Overview } from "./Overview";
 import { Setup } from "./Setup";
 import { Treasuries } from "./Treasuries";
@@ -20,6 +21,7 @@ const TABS = [
   { id: "assets", label: "Assets & operations" }, { id: "records", label: "Revenue & ledger" }, { id: "validation", label: "Production validation" },
   { id: "launchfees", label: "Launch fees" },
   { id: "commerce", label: "Commerce" },
+  { id: "creator", label: "Creator review" },
   { id: "governance", label: "Approvals & audit" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -90,6 +92,7 @@ export function TreasuryApp() {
       {tab === "governance" && <Governance me={me!} />}
       {tab === "launchfees" && <LaunchFees me={me!} />}
       {tab === "commerce" && <Commerce />}
+      {tab === "creator" && <CreatorReview me={me!} />}
       <p className="text-[11px] text-faint flex gap-1.5"><AlertTriangle size={12} className="shrink-0 mt-0.5" /> Revenue figures count only fees confirmed on-chain. Swap volume and quotes are never counted as revenue.</p>
     </div>
   );

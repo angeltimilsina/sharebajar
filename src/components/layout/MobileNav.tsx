@@ -1,18 +1,18 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeftRight, Compass, Rocket, ShoppingBag, Wallet } from "lucide-react";
+import { Compass, HandCoins, Home, Sparkles, Wallet } from "lucide-react";
 import clsx from "clsx";
 import { NAV } from "./Header";
 import { sidebar, useSidebar } from "@/lib/ui/sidebar";
 import { accountMenu } from "@/lib/ui/accountMenu";
 import { useConnected } from "@/hooks/useConnected";
 
-// Phones: four tabs plus Wallet (Markets is the home page, reached from the logo).
-const ICONS: Record<string, typeof Compass> = { "/discover": Compass, "/trade": ArrowLeftRight, "/launchpad": Rocket, "/agents": ShoppingBag };
+// Phones: Home, Discover, Create, Pools plus the Wallet button.
+const ICONS: Record<string, typeof Compass> = { "/": Home, "/discover": Compass, "/create": Sparkles, "/pools": HandCoins };
 const ITEMS = NAV.filter((n) => ICONS[n.href]).map((n) => ({ ...n, Icon: ICONS[n.href] }));
 
-/** Floating glass tab bar on phones (hidden from md up): Discover, Trade, Launchpad, Agents, Wallet. */
+/** Floating glass tab bar on phones (hidden from md up): Home, Discover, Create, Pools, Wallet. */
 export function MobileNav() {
   const path = usePathname();
   const { drawer } = useSidebar();

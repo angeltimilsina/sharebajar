@@ -34,6 +34,8 @@ const ADD_CHAIN: Record<number, { chainName: string; nativeCurrency: { name: str
   1: { chainName: "Ethereum", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://ethereum-rpc.publicnode.com"], blockExplorerUrls: ["https://etherscan.io"] },
   8453: { chainName: "Base", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://mainnet.base.org", "https://base-rpc.publicnode.com"], blockExplorerUrls: ["https://basescan.org"] },
   56: { chainName: "BNB Smart Chain", nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 }, rpcUrls: ["https://bsc-dataseed.bnbchain.org", "https://bsc-rpc.publicnode.com"], blockExplorerUrls: ["https://bscscan.com"] },
+  // Testnet used by BAJAR community pools.
+  84532: { chainName: "Base Sepolia", nativeCurrency: { name: "Sepolia Ether", symbol: "ETH", decimals: 18 }, rpcUrls: ["https://sepolia.base.org"], blockExplorerUrls: ["https://sepolia.basescan.org"] },
 };
 
 const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
