@@ -43,7 +43,7 @@ export function CreatorStudio() {
       <header className="pt-2">
         <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand">Creator Studio</p>
         <h1 className="mt-1 text-[32px] sm:text-[42px] font-semibold tracking-tight leading-[1.08]">Create. Fund. Launch.</h1>
-        <p className="mt-2 text-[15px] text-muted max-w-2xl">Set up a project, design its tokenomics, open transparent community pools with milestone escrow, and launch across chains. Funds stay in audited-pattern smart contracts, not with BAJAR.</p>
+        <p className="mt-2 text-[15px] text-muted max-w-2xl">Set up a project, design its tokenomics, open transparent community pools with milestone escrow, and launch across chains. Funds sit in escrow smart contracts (not yet independently audited), never with BAJAR.</p>
       </header>
 
       <ol className="grid gap-2 grid-cols-2 sm:grid-cols-4" aria-label="Launch workflow" data-testid="workflow">
